@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohamed Nady | Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0A0F1E;
+      --navy2:   #0F1629;
+      --navy3:   #161D35;
+      --cyan:    #00D4FF;
+      --cyan2:   #00A8CC;
+      --gold:    #FFB347;
+      --white:   #F0F4FF;
+      --slate:   #8892A4;
+      --green:   #00FF9D;
+      --border:  rgba(0,212,255,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--slate); text-decoration: none; font-size: 0.875rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(120px); pointer-events: none;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: rgba(0,212,255,0.07);
+      top: -200px; left: -200px;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(255,179,71,0.05);
+      bottom: -100px; right: 10%;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem; color: var(--cyan);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 40px; height: 1px;
+      background: var(--cyan);
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-name .first { color: var(--white); }
+    .hero-name .last {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--cyan);
+    }
+
+    .hero-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin: 1.5rem 0;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .hero-title .prompt { color: var(--green); }
+    .hero-title .cursor {
+      display: inline-block; width: 2px; height: 1.2em;
+      background: var(--cyan); margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--slate); max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-desc strong { color: var(--white); }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 2rem;
+      background: var(--cyan);
+      color: var(--navy);
+      font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 0.8rem 2rem;
+      background: transparent;
+      color: var(--cyan);
+      font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); background: rgba(0,212,255,0.07); }
+
+    /* Hero right — 3D placeholder */
+    .hero-visual {
+      position: absolute; right: 4rem; top: 50%;
+      transform: translateY(-50%);
+      width: 420px; height: 420px;
+      border: 1px solid var(--border);
+      background: var(--navy2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.08) 0%, transparent 70%);
+    }
+    .hero-visual iframe { width: 100%; height: 100%; border: none; }
+
+    .spline-label {
+      position: absolute; bottom: 1rem; right: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: var(--slate);
+    }
+
+    /* Robot SVG animation */
+    .robot-anim {
+      position: relative; z-index: 1;
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--cyan);
+      letter-spacing: 0.25em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; margin-top: 3rem;
+    }
+
+    .about-text p {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--slate); margin-bottom: 1rem;
+    }
+    .about-text p strong { color: var(--white); }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+    .stat-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+
+    .stat-num {
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--cyan); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.8rem; color: var(--slate);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* ── SKILLS ── */
+    .skills-section { background: var(--navy2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem; margin-top: 3rem;
+    }
+
+    .skill-card {
+      background: var(--navy3);
+      border: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: default;
+      transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 100%, rgba(0,212,255,0.08), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .skill-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .skill-card:hover::after { opacity: 1; }
+
+    .skill-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+    .skill-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--white);
+    }
+
+    .skill-type {
+      font-size: 0.7rem; color: var(--slate);
+      margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* Level bar */
+    .skill-level {
+      width: 100%; height: 2px;
+      background: var(--navy); margin-top: 1rem;
+      position: relative;
+    }
+    .skill-level-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      position: relative;
+    }
+
+    /* ── TRACK / BACKEND FOCUS ── */
+    .track-section {
+      padding: 6rem 4rem;
+    }
+
+    .track-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--cyan), var(--green));
+    }
+
+    .track-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      padding: 0.4rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .track-h { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; }
+
+    .track-p { font-size: 0.95rem; line-height: 1.75; color: var(--slate); }
+
+    .tech-stack {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    .tech-item {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .tech-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); flex-shrink: 0;
+    }
+    .tech-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem; color: var(--white); font-weight: 600;
+    }
+    .tech-desc { font-size: 0.8rem; color: var(--slate); margin-top: 0.15rem; }
+
+    /* ── EDUCATION ── */
+    .edu-section { background: var(--navy2); }
+
+    .edu-timeline {
+      margin-top: 3rem;
+      position: relative;
+    }
+    .edu-timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+
+    .edu-item {
+      padding-left: 2.5rem;
+      padding-bottom: 3rem;
+      position: relative;
+    }
+    .edu-item::before {
+      content: '';
+      position: absolute; left: -5px; top: 4px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px rgba(0,212,255,0.6);
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--cyan);
+      letter-spacing: 0.15em; margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+
+    .edu-school { font-size: 0.95rem; color: var(--slate); }
+
+    .edu-detail {
+      margin-top: 0.75rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,179,71,0.1);
+      border: 1px solid rgba(255,179,71,0.25);
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem; color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { padding: 6rem 4rem; text-align: center; }
+
+    .contact-inner {
+      max-width: 600px; margin: 0 auto;
+    }
+
+    .contact-desc {
+      font-size: 1rem; color: var(--slate); line-height: 1.75;
+      margin: 1.5rem auto 2.5rem;
+    }
+
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--slate); text-decoration: none;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      border: 1px solid var(--border); padding: 0.7rem 1.4rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(0,212,255,0.05); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--slate);
+    }
+
+    .footer-copy span { color: var(--cyan); }
+
+    /* ── SCROLL FADE IN ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 6rem 1.5rem 4rem; min-height: auto; flex-direction: column; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .track-card { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* Typing animation */
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .typed-text {
+      overflow: hidden;
+      white-space: nowrap;
+      animation: typing 2s steps(30, end) 0.5s forwards;
+      width: 0;
+    }
+
+    /* Glow text */
+    .glow {
+      text-shadow: 0 0 20px rgba(0,212,255,0.4);
+    }
+
+    /* Accent line */
+    .accent-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      margin: 1.5rem 0;
+    }
+
+    /* Location badge */
+    .location-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; color: var(--slate);
+      margin-top: 1rem;
+    }
+    .location-badge svg { color: var(--gold); }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">&lt;MN /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#track">Backend</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Software Engineer</div>
+
+    <h1 class="hero-name">
+      <span class="first">Mohamed Nady<br></span>
+      <span class="last">El-Shalqamy</span>
+    </h1>
+
+    <div class="hero-title">
+      <span class="prompt">$&gt;</span>
+      <span class="typed-text">Backend Developer · ASP.NET Core</span>
+      <span class="cursor"></span>
+    </div>
+
+    <div class="accent-line"></div>
+
+    <p class="hero-desc">
+      Passionate about building <strong>scalable backend systems</strong> and clean APIs.
+      Currently a <strong>3rd-year Computer Science student</strong> at Faculty of Computers & Information,
+      specializing in backend development with the .NET ecosystem.
+    </p>
+
+    <div class="location-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#FFB347">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+       <h3>Minya, Egypt</h3> 
+    </div>
+
+    <br/><br/>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#skills" class="btn-outline">View Skills</a>
+    </div>
+  </div>
+
+  <!-- Hero Visual: Spline 3D scene area -->
+  <div class="hero-visual">
+    <svg class="robot-anim" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Robot body -->
+      <rect x="70" y="120" width="100" height="80" rx="8" fill="#0F1629" stroke="#00D4FF" stroke-width="1.5"/>
+      <!-- Robot head -->
+      <rect x="80" y="60" width="80" height="60" rx="10" fill="#161D35" stroke="#00D4FF" stroke-width="1.5"/>
+      <!-- Eyes -->
+      <circle cx="104" cy="85" r="10" fill="#0A0F1E"/>
+      <circle cx="104" cy="85" r="6" fill="#00D4FF">
+        <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="136" cy="85" r="10" fill="#0A0F1E"/>
+      <circle cx="136" cy="85" r="6" fill="#00D4FF">
+        <animate attributeName="opacity" values="1;0.3;1" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Mouth -->
+      <rect x="100" y="104" width="40" height="6" rx="3" fill="#00D4FF" opacity="0.6"/>
+      <!-- Neck -->
+      <rect x="108" y="118" width="24" height="8" fill="#0F1629" stroke="#00D4FF" stroke-width="1"/>
+      <!-- Antenna -->
+      <line x1="120" y1="60" x2="120" y2="40" stroke="#00D4FF" stroke-width="1.5"/>
+      <circle cx="120" cy="36" r="4" fill="#00FF9D">
+        <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arms -->
+      <rect x="30" y="125" width="40" height="14" rx="7" fill="#0F1629" stroke="#00D4FF" stroke-width="1.5"/>
+      <rect x="170" y="125" width="40" height="14" rx="7" fill="#0F1629" stroke="#00D4FF" stroke-width="1.5"/>
+      <!-- Chest panel -->
+      <rect x="88" y="136" width="64" height="40" rx="4" fill="#0A0F1E" stroke="#00D4FF" stroke-width="1" opacity="0.7"/>
+      <!-- Panel lights -->
+      <circle cx="104" cy="152" r="4" fill="#00FF9D">
+        <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="120" cy="152" r="4" fill="#FFB347">
+        <animate attributeName="opacity" values="1;0;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="136" cy="152" r="4" fill="#00D4FF">
+        <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Legs -->
+      <rect x="84" y="200" width="28" height="30" rx="6" fill="#0F1629" stroke="#00D4FF" stroke-width="1.5"/>
+      <rect x="128" y="200" width="28" height="30" rx="6" fill="#0F1629" stroke="#00D4FF" stroke-width="1.5"/>
+      <!-- Body float animation wrapper -->
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="4s" repeatCount="indefinite"/>
+    </svg>
+    <div class="spline-label">// 3D Visualization</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Who I Am</h2>
+
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>
+        I'm <strong>Mohamed Nady El-Shalqamy</strong>, a 20-year-old software engineering enthusiast
+        from <strong>Minya, Egypt</strong>. I'm currently in my third year at the
+        <strong>Faculty of Computers and Information</strong>, where I've built a strong foundation
+        in computer science fundamentals.
+      </p>
+      <p>
+        My focus is on <strong>backend development</strong> — crafting APIs, architecting data layers,
+        and writing clean, maintainable server-side code. I'm deeply invested in the
+        <strong>.NET ecosystem</strong>, particularly ASP.NET Core.
+      </p>
+      <p>
+        When I'm not coding, I'm exploring new algorithms, contributing to side projects,
+        and sharpening my skills across multiple programming languages.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Languages Known</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3rd</div>
+        <div class="stat-label">Year of Study</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">20</div>
+        <div class="stat-label">Years Old</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Lines of Code</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">Technical Skills</div>
+  <h2 class="section-title">Languages & Tools</h2>
+
+  <div class="skills-grid fade-in">
+
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">C#</div>
+      <div class="skill-type">Primary · .NET</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:90%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-name">C</div>
+      <div class="skill-type">Systems</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:75%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-name">C++</div>
+      <div class="skill-type">OOP · Algorithms</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:78%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-type">Scripting · Automation</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:70%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-type">Markup</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:80%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS</div>
+      <div class="skill-type">Styling</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:75%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-type">OOP · Backend</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:65%"></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🔷</div>
+      <div class="skill-name">ASP.NET</div>
+      <div class="skill-type">Core Track</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BACKEND TRACK -->
+<section id="track" class="track-section">
+  <div class="section-label">Specialization</div>
+  <h2 class="section-title">Backend Track</h2>
+
+  <div class="track-card fade-in">
+    <div>
+      <div class="track-badge">// PRIMARY FOCUS</div>
+      <h3 class="track-h">ASP.NET Core Development</h3>
+      <p class="track-p">
+        My backend journey is centered on building robust, scalable web APIs using
+        ASP.NET Core. I'm learning the full stack of server-side concerns: from
+        designing RESTful APIs, managing database interactions, to handling authentication
+        and authorization — all within the .NET ecosystem.
+      </p>
+    </div>
+
+    <div class="tech-stack">
+      <div class="tech-item">
+        <div class="tech-dot" style="background:var(--cyan)"></div>
+        <div>
+          <div class="tech-name">ASP.NET Core</div>
+          <div class="tech-desc">Web APIs & MVC architecture</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-dot" style="background:var(--green)"></div>
+        <div>
+          <div class="tech-name">Entity Framework Core</div>
+          <div class="tech-desc">ORM for database management</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-dot" style="background:var(--gold)"></div>
+        <div>
+          <div class="tech-name">SQL Server</div>
+          <div class="tech-desc">Relational database design</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-dot" style="background:#A78BFA"></div>
+        <div>
+          <div class="tech-name">REST APIs</div>
+          <div class="tech-desc">Clean endpoint design</div>
+        </div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-dot" style="background:#F87171"></div>
+        <div>
+          <div class="tech-name">Git & Version Control</div>
+          <div class="tech-desc">Collaborative development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-section">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic Journey</h2>
+
+  <div class="edu-timeline fade-in">
+    <div class="edu-item">
+      <div class="edu-year">2022 — PRESENT</div>
+      <div class="edu-degree">B.Sc. in Computer Science & Information</div>
+      <div class="edu-school">Faculty of Computers and Information · Lotus University</div>
+      <div class="edu-detail">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Currently in Year 3 · Backend Track
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-year">ONGOING</div>
+      <div class="edu-degree">Self-Directed Learning</div>
+      <div class="edu-school">Online courses in Route Academy, documentation, open-source projects</div>
+      <div class="edu-detail">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        ASP.NET Core · Algorithms · System Design
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner fade-in">
+    <div class="section-label" style="justify-content:center; text-align:center"> Contact me
+</div>
+    <h2 class="section-title">Contact me</h2>
+    <p class="contact-desc">
+      Feel free to contact me for collaboration, project inquiries, or any questions. I’ll be happy to get in touch with you.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:modragoon32@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Email Me
+      </a>
+      <a href="https://github.com/mohamednady989" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/mo7med-nady-bb2835357/" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="https://www.facebook.com/share/1BnRw7G1Dy/?mibextid=wwXIfr" target="_blank" rel="noreferrer" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+        Facebook
+      </a>
+      <a href="https://www.instagram.com/_m0h4m3d_n4dy?igsh=NWd6aTgwcGp3czYx&utm_source=qr" target="_blank" rel="noreferrer" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M17.5 6.5h.01"/>
+        </svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/201030056881" target="_blank" rel="noreferrer" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 11.5a8.5 8.5 0 0 1-12.9 7.3L4 20l1.2-3.1A8.5 8.5 0 1 1 20 11.5z"/>
+          <path d="M8.5 9.5c.6-1 1.3-.9 1.7-.4l.9 1.3c.2.3.2.7 0 1l-.4.6c-.2.3-.2.7 0 1 1 1.6 2.3 2.4 3.9 3.2.3.2.7.1 1-.1l.6-.5c.3-.2.7-.2 1-.1l1.4.8c.5.3.6 1 .4 1.6-.3.8-1.1 1.5-2.1 1.5-2.3 0-4.6-1.2-6.5-3-2.1-2-3.2-4.4-3.2-6.7 0-1 .7-1.8 1.5-2.1z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">
+    &copy; 2025 <span>Mohamed Nady El-Shalqamy</span> · Built with passion from Minya, Egypt
+  </div>
+  <div class="footer-copy" style="color:var(--border)">
+    <span style="color:var(--slate)">Stack:</span> ASP.NET Core · C# · SQL Server
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+
+  // Stagger skill cards
+  document.querySelectorAll('.skill-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.05}s`;
+    card.classList.add('fade-in');
+    io.observe(card);
+  });
+</script>
+</body>
+</html>
